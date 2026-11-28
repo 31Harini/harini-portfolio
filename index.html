@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Harini A - ECE Student Portfolio">
+    <title>Harini A | My Portfolio</title>
+
+    <style>
+        /* GENERAL STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f9f6;
+            color: #1c3029;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: white;
+            border-bottom: 1px solid #e1e9e3;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            min-height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #176b50;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a:hover {
+            color: #176b50;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 520px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            align-items: center;
+            gap: 40px;
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: #176b50;
+        }
+
+        .intro {
+            color: #64736b;
+            font-size: 18px;
+            max-width: 600px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #176b50;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #104b39;
+            transform: translateY(-3px);
+        }
+
+        .hero-card {
+            background: #176b50;
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px #173e3020;
+        }
+
+        .hero-card h2 {
+            margin: 20px 0;
+        }
+
+        .hero-card span {
+            display: inline-block;
+            border: 1px solid #ffffff80;
+            border-radius: 20px;
+            padding: 5px 12px;
+            margin: 4px;
+            font-size: 13px;
+        }
+
+        /* COMMON SECTIONS */
+        section.content-section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #176b50;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+        }
+
+        .about-grid h3 {
+            font-size: 25px;
+        }
+
+        .about-grid p {
+            color: #64736b;
+        }
+
+        /* SKILLS */
+        #skills {
+            background: #edf2eb;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e1e9e3;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px #173e3015;
+        }
+
+        .skill-card h3 {
+            color: #176b50;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: #64736b;
+            font-size: 14px;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 28px;
+            border: 1px solid #e1e9e3;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            margin: 15px 0 10px;
+            color: #176b50;
+        }
+
+        .project-card p {
+            color: #64736b;
+            font-size: 15px;
+        }
+
+        .project-label {
+            color: #176b50;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* CONTACT */
+        #contact {
+            background: #183c31;
+            color: white;
+        }
+
+        #contact .eyebrow {
+            color: #d7ed9b;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-grid p {
+            color: #c4d6cc;
+        }
+
+        .contact-links {
+            display: grid;
+        }
+
+        .contact-links a {
+            padding: 15px 0;
+            border-bottom: 1px solid #ffffff40;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: #d7ed9b;
+            padding-left: 8px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #102c23;
+            color: #c4d6cc;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 700px) {
+            nav {
+                flex-direction: column;
+                padding: 15px 0;
+                gap: 12px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+                font-size: 14px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .about-grid,
+            .contact-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+        }
+
+        /* KEYBOARD ACCESSIBILITY */
+        a:focus-visible {
+            outline: 3px solid #d7a72d;
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">Harini.</a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+        <section class="hero container" id="home">
+
+            <div>
+                <p class="eyebrow">
+                    ELECTRONICS & COMMUNICATION ENGINEERING
+                </p>
+
+                <h1>
+                    Hello, I'm <span>Harini A.</span>
+                </h1>
+
+                <p class="intro">
+                    I'm an Electronics and Communication Engineering
+                    student at RMK Engineering College, passionate
+                    about digital electronics, VLSI, Arduino and robotics.
+
+                    I enjoy learning new technologies and building
+                    practical projects to improve my engineering skills.
+                </p>
+
+                <a href="#projects" class="button">
+                    Explore My Projects →
+                </a>
+            </div>
+
+            <div class="hero-card">
+                <p>MY AREAS OF INTEREST</p>
+
+                <h2>
+                    Digital Design &
+                    Intelligent Systems
+                </h2>
+
+                <span>Verilog</span>
+                <span>Arduino</span>
+                <span>ROS 2</span>
+                <span>Electronics</span>
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="content-section container" id="about">
+
+            <p class="eyebrow">01 / ABOUT ME</p>
+
+            <h2 class="section-title">
+                Learning by Building.
+            </h2>
+
+            <div class="about-grid">
+
+                <h3>
+                    Turning engineering concepts
+                    into practical ideas.
+                </h3>
+
+                <div>
+                    <p>
+                        I'm Harini A, an Electronics and Communication
+                        Engineering student at RMK Engineering College.
+                        I'm developing my knowledge in digital electronics,
+                        Verilog, Arduino and robotics through practical
+                        learning and project work.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        My goal is to become a skilled engineer by
+                        understanding how electronic systems work,
+                        from digital logic to real-world applications.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section class="content-section" id="skills">
+
+            <div class="container">
+
+                <p class="eyebrow">02 / MY SKILLS</p>
+
+                <h2 class="section-title">
+                    Technical Skills
+                </h2>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <h3>C and C++</h3>
+                        <p>
+                            Programming fundamentals and
+                            problem-solving.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Verilog HDL</h3>
+                        <p>
+                            RTL design and functional
+                            simulation basics.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Arduino</h3>
+                        <p>
+                            Microcontroller-based projects
+                            and sensor interfacing.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Digital Electronics</h3>
+                        <p>
+                            Logic gates, combinational
+                            circuits and digital design.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>ROS 2 & Robotics</h3>
+                        <p>
+                            ROS 2 nodes, topics and
+                            beginner robot simulations.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="content-section container" id="projects">
+
+            <p class="eyebrow">03 / MY WORK</p>
+
+            <h2 class="section-title">
+                Projects & Ideas
+            </h2>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <span class="project-label">
+                        DIGITAL DESIGN
+                    </span>
+
+                    <h3>4-bit ALU using Verilog</h3>
+
+                    <p>
+                        Designed and simulated a 4-bit Arithmetic
+                        Logic Unit supporting addition, subtraction,
+                        AND and OR operations using Verilog.
+                        Verified the operations using a testbench
+                        in EDA Playground.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <span class="project-label">
+                        ROBOTICS
+                    </span>
+
+                    <h3>ROS 2 Distance Monitoring System</h3>
+
+                    <p>
+                        Created a beginner ROS 2 project with
+                        a distance publisher, monitoring node
+                        and robot simulator communicating through
+                        topics to model obstacle detection
+                        and robot movement.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <span class="project-label">
+                        ARDUINO / IOT CONCEPT
+                    </span>
+
+                    <h3>Smart Blind Stick</h3>
+
+                    <p>
+                        Proposed an assistive device concept
+                        using Arduino, obstacle and water detection,
+                        voice guidance, haptic feedback and
+                        GPS-based support.
+                    </p>
+                </article>
+
+            </div>
+
+            <p style="margin-top:20px; color:#64736b; font-size:13px;">
+                Project descriptions distinguish learning prototypes
+                from concepts under development.
+            </p>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="content-section" id="contact">
+
+            <div class="container contact-grid">
+
+                <div>
+                    <p class="eyebrow">04 / CONTACT</p>
+
+                    <h2 class="section-title">
+                        Let's Connect!
+                    </h2>
+
+                    <p>
+                        I'm happy to connect with students, mentors
+                        and people interested in electronics,
+                        VLSI, Arduino and robotics.
+                    </p>
+                </div>
+
+                <div class="contact-links">
+
+                    <a href="mailto:aharini839@gmail.com">
+                        Email: aharini839@gmail.com ↗
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/harini-a-4b030a387"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        LinkedIn Profile ↗
+                    </a>
+
+                    <a href="https://github.com/31Harini"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub Profile ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Harini A | Made with curiosity and code.
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Display a welcome message in the browser console
+        console.log("Welcome to Harini's Portfolio!");
+
+        // Smooth scrolling is enabled through CSS.
+        // Update the footer year automatically.
+        document.querySelector("footer p").innerHTML =
+            "© " + new Date().getFullYear() +
+            " Harini A | Made with curiosity and code.";
+    </script>
+
+</body>
+</html>
